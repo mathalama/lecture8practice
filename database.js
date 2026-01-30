@@ -1,6 +1,6 @@
 const { MongoClient } = require('mongodb');
 
-const uri = 'mongodb+srv://mathalama:<db_password>@testcluster.pkclxf4.mongodb.net/?appName=testCluster';
+const uri = 'mongodb+srv://mathalama:<bEyK3Zo6Ztnx4rH6>@testcluster.pkclxf4.mongodb.net/?appName=testCluster';
 const client = new MongoClient(uri);
 
 async function start() {

@@ -6,14 +6,17 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 
+const Organization = require('./models/Organization');
+const User = require('./models/User');
+const Store = require('./models/Store');
+
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/organization-app';
+
 mongoose
-  .connect('mongodb://localhost:27017/organization-app')
+  .connect(MONGODB_URI)
   .then(() => console.log('MongoDB connected'))
   .catch(err => console.error('MongoDB connection error:', err));
 
-require('./models/Organization');
-require('./models/User');
-require('./models/Store');
 
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);

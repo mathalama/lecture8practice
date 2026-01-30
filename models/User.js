@@ -1,17 +1,19 @@
 const mongoose = require('mongoose');
 
-const organizationSchema = new mongoose.Schema({
+const userSchema = new mongoose.Schema({
   name: String,
   email: String,
-  department: String,
   password: String,
-  isAdmin: Boolean,
-  users: [
+  organization: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'Organization',
+  },
+  stores: [
     {
       type: mongoose.Schema.Types.ObjectId,
-      ref: 'User',
+      ref: 'Store',
     },
   ],
 });
 
-module.exports = mongoose.model('Organization', organizationSchema);
+module.exports = mongoose.model('User', userSchema);
